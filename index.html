@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rust: Distributed Log Aggregator</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --panel-bg: #161b22;
+            --border-color: #30363d;
+            --text-primary: #c9d1d9;
+            --text-accent: #3fb950;
+            --text-dim: #8b949e;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1, h2, h3 {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        h1::before { content: "user@polymath:~$ ./"; color: var(--text-accent); }
+        h2::before { content: "> "; color: var(--text-accent); }
+
+        .card {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .ascii-art {
+            background-color: #010409;
+            color: var(--text-accent);
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px dashed var(--border-color);
+            overflow-x: auto;
+            font-size: 14px;
+            white-space: pre;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: #21262d;
+            border: 1px solid var(--border-color);
+            color: var(--text-dim);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+        
+        .tag span {
+            color: var(--text-accent);
+            font-weight: bold;
+        }
+
+        .highlight {
+            color: #a5d6ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>log_aggregator.rs</h1>
+        <p style="color: var(--text-dim); margin-bottom: 40px;">A high-performance, real-time telemetry hub engineered in Rust.</p>
+
+        <div class="card">
+            <h2>The Problem</h2>
+            <p>In distributed microservice environments, applications run across multiple servers. When a failure occurs, searching through isolated log files is slow and fragmented. Real-time observability is impossible without a central point of truth.</p>
+        </div>
+
+        <div class="card">
+            <h2>The Solution</h2>
+            <p>A centralized <strong>Aggregator Hub</strong> that ingests logs from lightweight agents over UDP/TCP. Rust's ownership model guarantees thread safety while handling thousands of concurrent connections with minimal overhead.</p>
+        </div>
+
+        <div class="card">
+            <h2>Architecture Diagram</h2>
+            <div class="ascii-art">
+  [ Agent A ] --(UDP)--> \
+                          \
+  [ Agent B ] --(UDP)--> [ Rust Aggregator Hub ] ---> [ File Vault ]
+                          /      (Tokio)
+  [ Agent C ] --(UDP)--> /
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Technologies</h2>
+            <div class="tech-stack">
+                <div class="tag"><span>Rust</span> (Core)</div>
+                <div class="tag"><span>Tokio</span> (Async)</div>
+                <div class="tag"><span>Serde</span> (JSON/Bincode)</div>
+                <div class="tag"><span>Nom</span> (Parsing)</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
